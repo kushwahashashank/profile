@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper-bg: #f7f2e7;
+  --tone-inner: #ccbc9f;
+  --tone-mid: #e5dac5;
+  --tone-outer: #f8f4eb;
+  --ink-primary: #1c1917;
+  --ink-muted: #4b453e;
+  --ink-subtle: #787066;
+  --ink-accent: #8a1c1c;
+  --ink-accent-alt: #5a2323;
+  --paper-vignette: radial-gradient(
+    ellipse at 50% 45%,
+    rgba(255, 253, 248, 0.72) 0%,
+    rgba(232, 222, 204, 0.5) 100%
+  );
+  --paper-fiber: rgba(90, 75, 55, 0.028);
+  --grain-opacity: 0.22;
+  --font-inter: "Inter Variable", system-ui, sans-serif;
+  --font-syne: "Syne Variable", "Inter Variable", system-ui, sans-serif;
+  --font-jetbrains-mono: "JetBrains Mono Variable", monospace;
+}
+
+.dark {
+  --paper-bg: #16171c;
+  --tone-inner: #060709;
+  --tone-mid: #15171e;
+  --tone-outer: #282b36;
+  --ink-primary: #ede7dc;
+  --ink-muted: #aba498;
+  --ink-subtle: #777168;
+  --ink-accent: #ffffff;
+  --ink-accent-alt: #d4cfc5;
+  --paper-vignette: radial-gradient(
+    ellipse at 50% 45%,
+    rgba(36, 38, 46, 0.5) 0%,
+    rgba(14, 15, 19, 0.72) 100%
+  );
+  --paper-fiber: rgba(235, 225, 210, 0.022);
+  --grain-opacity: 0.16;
+}
+
+html {
+  background-color: var(--paper-bg);
+  color: var(--ink-primary);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+body {
+  background-color: var(--paper-bg);
+  color: var(--ink-primary);
+  overflow-x: clip;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  transition: background-color 300ms ease, color 300ms ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+::selection {
+  background-color: var(--ink-accent);
+  color: var(--paper-bg);
+}
+
+/* Dual-tone 3D tunnel gradient: darker in the middle, lighter outward */
+.paper-depth-bg {
+  background-color: var(--tone-outer);
+  background-image: radial-gradient(
+    ellipse 78% 72% at 50% 48%,
+    var(--tone-inner) 0%,
+    var(--tone-mid) 46%,
+    var(--tone-outer) 100%
+  );
+  transition: background-color 300ms ease;
+}
+
+/* Tactile cotton-paper vignette + subtle organic fibers for cards & sheets */
+.paper-surface {
+  background-color: var(--paper-bg);
+  background-image:
+    var(--paper-vignette),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      var(--paper-fiber) 3px,
+      var(--paper-fiber) 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 5px,
+      var(--paper-fiber) 5px,
+      var(--paper-fiber) 6px
+    );
+  transition: background-color 300ms ease;
+}
+
+/* Fine archival paper grain overlay */
+.paper-grain {
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoise)' opacity='0.55'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* Hide native arrow cursor on desktop fine-pointer devices in favor of custom point-in-circle cursor */
+@media (hover: hover) and (pointer: fine) {
+  html,
+  body,
+  *,
+  *::before,
+  *::after {
+    cursor: none !important;
+  }
+}
+
+/* Hide scrollbars cleanly while keeping scroll interaction active */
