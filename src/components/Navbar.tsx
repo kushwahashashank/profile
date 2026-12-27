@@ -6,7 +6,6 @@ import { Moon, Sun } from "lucide-react";
 import {
   CHAPTER_LINKS,
   getActiveChapter,
-  PORTFOLIO_PROFILE,
   scrollToChapter,
 } from "@/data/portfolio";
 
@@ -44,67 +43,57 @@ export default function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50">
       <nav
         aria-label="Primary navigation"
-        className="mx-auto flex max-w-5xl items-center justify-between px-6 py-5 sm:px-10"
+        className="relative mx-auto flex max-w-6xl items-center justify-center px-6 py-5 sm:px-10"
       >
+        {/* Centered desktop pure-text navigation */}
+        <ul className="hidden md:flex items-center justify-center gap-7">
+          {CHAPTER_LINKS.map((item, idx) => {
+            const isActive = idx === activeIdx;
+            return (
+              <li key={item.label}>
+                <button
+                  type="button"
+                  onClick={() => scrollToChapter(item.fraction)}
+                  className={`font-mono text-xs tracking-wider transition-colors ${
+                    isActive
+                      ? "text-accent font-semibold"
+                      : "text-inkSubtle hover:text-ink"
+                  }`}
+                >
+                  {item.label}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+
+        {/* Centered mobile text menu toggle */}
         <button
           type="button"
-          onClick={() => scrollToChapter(0)}
-          className="font-display text-base font-bold tracking-tight text-ink hover:text-accent transition-colors"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          className="md:hidden font-mono text-xs tracking-wider text-inkMuted hover:text-accent transition-colors"
         >
-          {PORTFOLIO_PROFILE.name}
+          {mobileOpen ? "Close" : "Menu"}
         </button>
 
-        <div className="flex items-center gap-5">
-          {/* Desktop pure-text navigation */}
-          <ul className="hidden md:flex items-center gap-6">
-            {CHAPTER_LINKS.map((item, idx) => {
-              const isActive = idx === activeIdx;
-              return (
-                <li key={item.label}>
-                  <button
-                    type="button"
-                    onClick={() => scrollToChapter(item.fraction)}
-                    className={`font-mono text-xs tracking-wider transition-colors ${
-                      isActive
-                        ? "text-accent font-semibold"
-                        : "text-inkSubtle hover:text-ink"
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-
-          {/* Mobile text menu toggle */}
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden font-mono text-xs tracking-wider text-inkMuted hover:text-accent transition-colors"
-          >
-            {mobileOpen ? "Close" : "Menu"}
-          </button>
-
-          {/* Top-right Sun / Moon dark mode toggle */}
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={isDark ? "Switch to paper light mode" : "Switch to dark mode"}
-            title={isDark ? "Paper light mode" : "Dark mode"}
-            className="flex h-8 w-8 items-center justify-center rounded-full text-inkMuted hover:text-accent transition-colors"
-          >
-            {mounted ? (
-              isDark ? (
-                <Sun className="h-4 w-4" />
-              ) : (
-                <Moon className="h-4 w-4" />
-              )
+        {/* Top-right Sun / Moon dark mode toggle */}
+        <button
+          type="button"
+          onClick={toggleTheme}
+          aria-label={isDark ? "Switch to paper light mode" : "Switch to dark mode"}
+          title={isDark ? "Paper light mode" : "Dark mode"}
+          className="absolute right-6 sm:right-10 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full text-inkMuted hover:text-accent transition-colors"
+        >
+          {mounted ? (
+            isDark ? (
+              <Sun className="h-4 w-4" />
             ) : (
               <Moon className="h-4 w-4" />
-            )}
-          </button>
-        </div>
+            )
+          ) : (
+            <Moon className="h-4 w-4" />
+          )}
+        </button>
       </nav>
 
       {/* Mobile text-only menu */}

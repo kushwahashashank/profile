@@ -50,6 +50,34 @@ interface PaperCardItemProps {
   onSelect: (project: Project) => void;
 }
 
+function buildCurvedCardPath(bend: number, wind: number): string {
+  const w = 232;
+  const h = 316;
+
+  // Negative bend flares bottom wider/lower (+Z toward viewer); positive curves away
+  const botSide = -bend * 0.55;
+  const botShift = -bend * 0.28;
+  const botCenter = -bend * 0.95;
+  const sideMid = -bend * 0.18;
+
+  const leftBotX = -botSide + wind * 0.7;
+  const rightBotX = w + botSide + wind * 0.7;
+  const botY = h + botShift;
+
+  const leftCtrlX = -sideMid + wind;
+  const rightCtrlX = w + sideMid + wind;
+  const midY = h * 0.54;
+
+  return [
+    "M 0 0",
+    `L ${w} 0`,
+    `Q ${rightCtrlX} ${midY} ${rightBotX} ${botY}`,
+    `Q ${w / 2 + wind * 0.5} ${h + botCenter} ${leftBotX} ${botY}`,
+    `Q ${leftCtrlX} ${midY} 0 0`,
+    "Z",
+  ].join(" ");
+}
+
 function PaperCardItem({
   project,
   index,
@@ -89,25 +117,26 @@ function PaperCardItem({
     v >= peak - 0.155 && v <= peak + 0.028 ? "auto" : "none"
   );
 
-  // Per-card subtle weight/phase multipliers so hanging sheets billow organically
+  // Unified single-card 3D cloth/paper swing & real Bézier edge curvature
   const weightFactor = 0.85 + (index % 4) * 0.1;
   const sideDir = index % 2 === 0 ? 1 : -1;
 
   const cardSwingX = useTransform(clothSwingX, (v) =>
-    reducedMotion ? 0 : v * weightFactor
+    reducedMotion ? 0 : v * weightFactor * 0.85
   );
-  const cardSwayZ = useTransform(clothSwayZ, (v) =>
-    reducedMotion ? 0 : v * sideDir * (0.8 + (index % 3) * 0.2)
+  const cardCurveY = useTransform(clothSwayZ, (v) =>
+    reducedMotion ? 0 : v * sideDir * 0.9
   );
-  const cardSkewX = useTransform(clothSwayZ, (v) =>
-    reducedMotion ? 0 : v * sideDir * 0.85
+  const curvedPath = useTransform([clothSwingX, clothSwayZ], ([swing, sway]) => {
+    if (reducedMotion) return buildCurvedCardPath(0, 0);
+    const b = Math.max(-28, Math.min(28, (swing as number) * weightFactor));
+    const w = Math.max(-14, Math.min(14, (sway as number) * sideDir * 1.4));
+    return buildCurvedCardPath(b, w);
+  });
+  const bendShade = useTransform(clothSwingX, (v) =>
+    reducedMotion ? 0 : Math.min(0.16, Math.abs(v) * 0.0045)
   );
-  const lowerDrapeY = useTransform(clothSwingX, (v) =>
-    reducedMotion ? 0 : -Math.abs(v) * 0.25
-  );
-  const lowerFlexX = useTransform(clothSwingX, (v) =>
-    reducedMotion ? 0 : v * 0.45
-  );
+  const gradId = `card-shade-${project.id}`;
 
   return (
     <div
@@ -128,12 +157,10 @@ function PaperCardItem({
         }}
         className="will-change-transform"
       >
-        {/* Pinned at top-center so the lower edge swings like hanging cloth on scroll */}
         <motion.div
           style={{
             rotateX: cardSwingX,
-            rotateZ: cardSwayZ,
-            skewX: cardSkewX,
+            rotateY: cardCurveY,
             transformOrigin: "50% 0%",
             transformPerspective: 900,
             transformStyle: "preserve-3d",
@@ -143,17 +170,47 @@ function PaperCardItem({
           <motion.button
             type="button"
             onClick={() => onSelect(project)}
-            whileHover={reducedMotion ? undefined : { scale: 1.06, y: -6 }}
+            whileHover={reducedMotion ? undefined : { scale: 1.05, y: -5 }}
             whileTap={reducedMotion ? undefined : { scale: 0.98 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
             aria-label={`Open details for ${project.title}`}
-            className={`group relative flex h-[236px] w-[172px] sm:h-[316px] sm:w-[232px] cursor-pointer flex-col justify-between overflow-hidden rounded-2xl paper-surface p-4 sm:p-6 text-center shadow-none transition-colors duration-150 focus:outline-none ${
-              isSelected
-                ? "border-2 border-accent"
-                : "border border-ink/20 hover:border-2 hover:border-accent"
-            }`}
+            className="group relative flex h-[236px] w-[172px] sm:h-[316px] sm:w-[232px] cursor-pointer flex-col justify-between p-4 sm:p-6 text-center shadow-none focus:outline-none"
           >
-            {/* Top index & year (pinned anchor region) */}
+            {/* Unified curved paper SVG sheet + border */}
+            <svg
+              viewBox="0 0 232 316"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              className={`pointer-events-none absolute inset-0 h-full w-full overflow-visible transition-colors duration-150 ${
+                isSelected
+                  ? "text-accent"
+                  : "text-ink/25 group-hover:text-accent"
+              }`}
+            >
+              <defs>
+                <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#000000" stopOpacity="0" />
+                  <stop offset="55%" stopColor="#000000" stopOpacity="0.25" />
+                  <stop offset="100%" stopColor="#000000" stopOpacity="0.7" />
+                </linearGradient>
+              </defs>
+
+              <motion.path
+                d={curvedPath}
+                fill="var(--paper-bg)"
+                stroke="currentColor"
+                strokeWidth={isSelected ? 2 : 1.25}
+                vectorEffect="non-scaling-stroke"
+                className={isSelected ? "" : "group-hover:[stroke-width:2]"}
+              />
+              <motion.path
+                d={curvedPath}
+                fill={`url(#${gradId})`}
+                style={{ opacity: bendShade }}
+              />
+            </svg>
+
+            {/* Top index & year */}
             <div className="relative z-10 flex flex-col items-center gap-1 border-b border-ink/10 pb-2.5 sm:pb-3">
               <span className="font-mono text-[11px] sm:text-xs tracking-[0.24em] text-accent">
                 {project.index} / {project.year}
@@ -174,15 +231,8 @@ function PaperCardItem({
               </p>
             </div>
 
-            {/* Lower cloth hem: secondary flex when swinging */}
-            <motion.div
-              style={{
-                y: lowerDrapeY,
-                rotateX: lowerFlexX,
-                transformOrigin: "50% 0%",
-              }}
-              className="relative z-10 flex flex-col items-center gap-1.5 border-t border-ink/10 pt-2.5 sm:pt-3"
-            >
+            {/* Bottom stack & click prompt */}
+            <div className="relative z-10 flex flex-col items-center gap-1.5 border-t border-ink/10 pt-2.5 sm:pt-3">
               <p className="font-mono text-[9px] sm:text-[10px] text-inkSubtle">
                 {project.stack}
               </p>
@@ -191,7 +241,7 @@ function PaperCardItem({
                 View Project
                 <ArrowUpRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </span>
-            </motion.div>
+            </div>
           </motion.button>
         </motion.div>
       </motion.div>

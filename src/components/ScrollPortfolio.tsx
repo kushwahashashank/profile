@@ -1,6 +1,6 @@
 "use client";
 
-import { ReactNode, useRef, useState } from "react";
+import { FormEvent, ReactNode, useRef, useState } from "react";
 import {
   cubicBezier,
   motion,
@@ -29,6 +29,7 @@ import {
 } from "@/components/ProjectCardsStage";
 import { ScatterLineText, ScatterWord } from "@/components/ScatterText";
 import PawProgress from "@/components/PawProgress";
+import SocialLinksBar from "@/components/SocialLinksBar";
 
 const CHAPTER_EASE = cubicBezier(0.42, 0, 0.58, 1);
 
@@ -103,7 +104,7 @@ function ChapterShell({
         backfaceVisibility: "hidden",
       }}
       transformTemplate={keepGpuLayer}
-      className="absolute inset-0 z-20 flex items-center justify-center px-6 sm:px-10 will-change-[transform,opacity]"
+      className="absolute inset-0 z-20 flex items-center justify-center px-14 sm:px-16 will-change-[transform,opacity]"
     >
       <div className="w-full max-w-4xl text-center">{children}</div>
     </motion.div>
@@ -165,6 +166,13 @@ export default function ScrollPortfolio() {
   const reducedMotion = Boolean(useReducedMotion());
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [copied, setCopied] = useState(false);
+  const [contactName, setContactName] = useState("");
+  const [contactEmail, setContactEmail] = useState("");
+  const [contactMessage, setContactMessage] = useState("");
+  const [contactStatus, setContactStatus] = useState<
+    "idle" | "sending" | "sent" | "error"
+  >("idle");
+  const [contactFeedback, setContactFeedback] = useState("");
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -197,6 +205,50 @@ export default function ScrollPortfolio() {
       setTimeout(() => setCopied(false), 2000);
     } catch {
       // Ignore clipboard failures cleanly
+    }
+  }
+
+  async function handleContactSubmit(e: FormEvent) {
+    e.preventDefault();
+    if (contactStatus === "sending") return;
+
+    setContactStatus("sending");
+    setContactFeedback("");
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: contactName,
+          email: contactEmail,
+          message: contactMessage,
+        }),
+      });
+
+      const data = (await res.json()) as {
+        error?: string;
+        emailNotified?: boolean;
+      };
+
+      if (!res.ok) {
+        setContactStatus("error");
+        setContactFeedback(data.error || "Unable to send message.");
+        return;
+      }
+
+      setContactStatus("sent");
+      setContactFeedback(
+        data.emailNotified
+          ? "Message saved and notification sent."
+          : "Message saved! I will reply to your email soon."
+      );
+      setContactName("");
+      setContactEmail("");
+      setContactMessage("");
+    } catch {
+      setContactStatus("error");
+      setContactFeedback("Network error while sending message.");
     }
   }
 
@@ -313,7 +365,7 @@ export default function ScrollPortfolio() {
                           key={`h2-${lineIdx}-${wordIdx}`}
                           word={word}
                           lineIdx={lineIdx}
-                          totalLines={4}
+                          totalLines={PORTFOLIO_PROFILE.homeTextTwo.lines.length + 1}
                           wordIdx={wordIdx}
                           wordsInLine={line.length}
                           globalIdx={idx}
@@ -321,7 +373,7 @@ export default function ScrollPortfolio() {
                           exitStart={0.14}
                           exitEnd={0.255}
                           reducedMotion={reducedMotion}
-                          accentWords={["Next.js", "spatial", "motion"]}
+                          accentWords={["software", "pencil", "art"]}
                         />
                       );
                     })}
@@ -329,11 +381,11 @@ export default function ScrollPortfolio() {
                 ))}
               </h2>
 
-              <div className="text-base sm:text-lg text-inkMuted">
+              <div className="mx-auto max-w-2xl text-base sm:text-lg leading-relaxed text-inkMuted">
                 <ScatterLineText
                   text={PORTFOLIO_PROFILE.homeTextTwo.subline}
-                  lineIdx={3}
-                  totalLines={4}
+                  lineIdx={PORTFOLIO_PROFILE.homeTextTwo.lines.length}
+                  totalLines={PORTFOLIO_PROFILE.homeTextTwo.lines.length + 1}
                   seedOffset={160}
                   progress={smoothProgress}
                   exitStart={0.14}
@@ -494,8 +546,8 @@ export default function ScrollPortfolio() {
             isLast
             reducedMotion={reducedMotion}
           >
-            <div className="text-center space-y-6">
-              <h2 className="font-display text-3xl sm:text-4xl md:text-[2.85rem] font-bold leading-[1.22] tracking-tight text-ink">
+            <div className="text-center space-y-4 sm:space-y-5">
+              <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold leading-[1.18] tracking-tight text-ink">
                 {PORTFOLIO_PROFILE.contact.headlineLines.map((line, idx) => (
                   <span key={idx} className="block">
                     {line.join(" ")}
@@ -503,54 +555,97 @@ export default function ScrollPortfolio() {
                 ))}
               </h2>
 
-              <p className="mx-auto max-w-xl text-base sm:text-lg text-inkMuted leading-relaxed">
+              <p className="mx-auto max-w-lg text-xs sm:text-sm text-inkMuted leading-relaxed">
                 {PORTFOLIO_PROFILE.contact.note}
               </p>
 
-              <div className="pt-2 space-y-4">
-                <div>
+              {/* Contact Form (Name, Email, Message, Send) */}
+              <form
+                onSubmit={handleContactSubmit}
+                className="mx-auto max-w-lg space-y-3 text-left"
+              >
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <input
+                    type="text"
+                    required
+                    minLength={2}
+                    maxLength={120}
+                    value={contactName}
+                    onChange={(e) => setContactName(e.target.value)}
+                    placeholder="Your Name"
+                    aria-label="Your Name"
+                    className="w-full rounded-lg border border-ink/25 paper-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-inkSubtle focus:border-accent focus:outline-none"
+                  />
+                  <input
+                    type="email"
+                    required
+                    maxLength={200}
+                    value={contactEmail}
+                    onChange={(e) => setContactEmail(e.target.value)}
+                    placeholder="Your Email"
+                    aria-label="Your Email"
+                    className="w-full rounded-lg border border-ink/25 paper-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-inkSubtle focus:border-accent focus:outline-none"
+                  />
+                </div>
+
+                <textarea
+                  required
+                  minLength={5}
+                  maxLength={4000}
+                  rows={3}
+                  value={contactMessage}
+                  onChange={(e) => setContactMessage(e.target.value)}
+                  placeholder="Write your message..."
+                  aria-label="Message"
+                  className="w-full resize-none rounded-lg border border-ink/25 paper-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-inkSubtle focus:border-accent focus:outline-none"
+                />
+
+                <div className="flex flex-col items-center gap-2 pt-1">
                   <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    className="font-mono text-base sm:text-lg text-ink underline decoration-accent/70 underline-offset-4 hover:text-accent transition-colors"
+                    type="submit"
+                    disabled={contactStatus === "sending"}
+                    className="rounded-lg border border-accent bg-accent px-7 py-2.5 font-mono text-xs uppercase tracking-[0.2em] text-paper transition-opacity hover:opacity-90 disabled:opacity-50"
                   >
-                    {PORTFOLIO_PROFILE.email}
+                    {contactStatus === "sending" ? "Sending..." : "Send Message"}
                   </button>
-                  {copied && (
-                    <span className="ml-3 font-mono text-xs text-accent">
-                      copied
-                    </span>
+
+                  {contactFeedback && (
+                    <p
+                      role="status"
+                      className={`font-mono text-xs ${
+                        contactStatus === "error"
+                          ? "text-accent"
+                          : "text-inkMuted"
+                      }`}
+                    >
+                      {contactFeedback}
+                    </p>
                   )}
                 </div>
+              </form>
 
-                <div className="flex items-center justify-center gap-6 font-mono text-xs sm:text-sm text-inkMuted">
-                  {PORTFOLIO_PROFILE.contact.socials.map((social) => (
-                    <a
-                      key={social.label}
-                      href={social.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="hover:text-ink transition-colors"
-                    >
-                      {social.label} ↗
-                    </a>
-                  ))}
-                </div>
-
-                <div className="pt-4">
-                  <button
-                    type="button"
-                    onClick={() => scrollToChapter(0)}
-                    className="font-mono text-xs sm:text-sm tracking-widest text-inkSubtle hover:text-accent transition-colors"
-                  >
-                    ↑ replay from start
-                  </button>
-                </div>
+              <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-1 font-mono text-xs text-inkMuted">
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="text-ink underline decoration-accent/60 underline-offset-4 hover:text-accent transition-colors"
+                >
+                  {PORTFOLIO_PROFILE.email}
+                </button>
+                {copied && <span className="text-accent">copied</span>}
+                <button
+                  type="button"
+                  onClick={() => scrollToChapter(0)}
+                  className="tracking-wider text-inkSubtle hover:text-accent transition-colors"
+                >
+                  ↑ replay
+                </button>
               </div>
             </div>
           </ChapterShell>
 
           <ChapterHud progress={smoothProgress} />
+          <SocialLinksBar />
           <PawProgress progress={smoothProgress} />
         </div>
       </section>

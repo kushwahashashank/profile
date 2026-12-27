@@ -6,9 +6,9 @@ import CustomCursor from "@/components/CustomCursor";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Abhishek Kushwaha — Creative Engineer & Product Designer",
+  title: "Abhishek Kushwaha — Specialist Programmer & Full-Stack Engineer",
   description:
-    "Interactive Next.js portfolio featuring scroll-driven 3D typography, paper & ink aesthetics, and full-stack product craft.",
+    "Portfolio of Abhishek Kushwaha — Specialist Programmer at Infosys, B.Tech CSE (IIIT Una), building AI agents, Python ETL pipelines, and Next.js web products.",
 };
 
 export default function RootLayout({

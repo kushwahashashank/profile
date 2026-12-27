@@ -54,13 +54,36 @@ export interface ExperienceItem {
   summary: string;
 }
 
+export const SOCIAL_LINKS = [
+  {
+    id: "github",
+    label: "GitHub Profile",
+    href: "https://github.com/kushwahashashank/",
+  },
+  {
+    id: "linkedin",
+    label: "Connect on LinkedIn",
+    href: "https://www.linkedin.com/in/kushwahashashank/",
+  },
+  {
+    id: "clist",
+    label: "Competitive Programming Profile",
+    href: "https://clist.by/coder/kushwahashashank/",
+  },
+  {
+    id: "instagram",
+    label: "Follow on Instagram",
+    href: "https://www.instagram.com/_kushwaha_shashank_/",
+  },
+] as const;
+
 export const PORTFOLIO_PROFILE = {
   name: "Abhishek Kushwaha",
   initials: "AK",
-  email: "hello@abhishekkushwaha.dev",
+  email: "iiitu20104@gmail.com",
   homeTextOne: {
     lines: [
-      ["Good", "interfaces", "should", "never"],
+      ["Good", "software", "should", "never"],
       ["sit", "flat", "on", "a", "screen."],
       ["Scroll", "to", "part", "the", "words."],
     ],
@@ -68,22 +91,34 @@ export const PORTFOLIO_PROFILE = {
   },
   homeTextTwo: {
     lines: [
-      ["I", "craft", "fast,", "tactile", "web", "products"],
-      ["where", "Next.js", "architecture", "meets"],
-      ["spatial", "motion", "and", "quiet", "type."],
+      ["Software", "developer,", "designer,"],
+      ["and", "pencil", "artist", "building"],
+      ["scalable,", "intuitive", "systems"],
+      ["where", "technology", "meets", "art."],
     ],
-    subline: "Five years turning complex systems into expressive software.",
+    subline:
+      "Focused on resilient architecture and thoughtful interface design, I bring the discipline and attention to detail of pencil sketching to every product I engineer—turning complex ideas into purposeful digital experiences.",
   },
   contact: {
     headlineLines: [
-      ["Let's", "build", "something"],
-      ["worth", "scrolling", "through."],
+      ["Let's", "build", "scalable"],
+      ["systems", "together."],
     ],
-    note: "Available for select product engineering, design systems, and interactive web collaborations.",
+    note: "Specialist Programmer at Infosys (Pune) — open to impactful AI agent, backend, and full-stack engineering roles.",
     socials: [
-      { label: "GitHub", href: "https://github.com" },
-      { label: "LinkedIn", href: "https://linkedin.com" },
-      { label: "X", href: "https://x.com" },
+      {
+        label: "Instagram",
+        href: "https://www.instagram.com/_kushwaha_shashank_/",
+      },
+      {
+        label: "LinkedIn",
+        href: "https://www.linkedin.com/in/kushwahashashank/",
+      },
+      { label: "GitHub", href: "https://github.com/kushwahashashank/" },
+      {
+        label: "Coding Profiles",
+        href: "https://clist.by/coder/kushwahashashank/",
+      },
     ],
   },
 };
@@ -96,10 +131,12 @@ export const PROJECTS: Project[] = [
     category: "Creative Dev",
     year: "2026",
     role: "Lead Frontend & Motion Architect",
-    summary: "Multiplayer 3D scroll choreography studio compiling to React hooks.",
+    summary:
+      "Multiplayer 3D scroll choreography studio compiling to React hooks.",
     description:
       "A browser-native motion authoring studio that lets product teams compose keyframed scroll timelines in 3D space and export zero-runtime React & Framer Motion hooks.",
-    impact: "4,200+ active creators and 62% faster design-to-code motion handoff.",
+    impact:
+      "4,200+ active creators and 62% faster design-to-code motion handoff.",
     stack: "Next.js · WebGL · Motion",
     tags: ["Next.js 15", "TypeScript", "Framer Motion", "WebGL", "CRDT"],
     highlights: [
@@ -117,7 +154,8 @@ export const PROJECTS: Project[] = [
     category: "Design Systems",
     year: "2026",
     role: "Staff UI Systems Engineer",
-    summary: "Multi-brand token pipeline and accessible primitives across 14 apps.",
+    summary:
+      "Multi-brand token pipeline and accessible primitives across 14 apps.",
     description:
       "Unified CSS-variable token architecture, headless accessible primitives, and automated visual regression suite powering enterprise fintech and analytics dashboards.",
     impact: "Cut new UI feature delivery time by 48% across 6 product squads.",
@@ -138,10 +176,12 @@ export const PROJECTS: Project[] = [
     category: "Web Apps",
     year: "2025",
     role: "Principal Product Engineer",
-    summary: "Real-time observability cockpit streaming 120k events per second.",
+    summary:
+      "Real-time observability cockpit streaming 120k events per second.",
     description:
       "High-density operational dashboard engineered to keep 60fps chart scrubbing, log virtualization, and anomaly drilldowns responsive under massive streaming load.",
-    impact: "Reduced average incident triage time from 18 minutes to under 3 minutes.",
+    impact:
+      "Reduced average incident triage time from 18 minutes to under 3 minutes.",
     stack: "Next.js · Canvas 2D · WS",
     tags: ["Next.js", "Canvas 2D", "WebSockets", "ClickHouse", "Zustand"],
     highlights: [
@@ -201,7 +241,8 @@ export const PROJECTS: Project[] = [
     category: "Editorial",
     year: "2025",
     role: "Design Engineer",
-    summary: "Digital literary journal with tactile page-turn physics and notes.",
+    summary:
+      "Digital literary journal with tactile page-turn physics and notes.",
     description:
       "Long-form reading platform inspired by archival print broadsheets, pairing optical margin notes with whisper-quiet scroll transitions.",
     impact: "2.4x average article completion rate vs. legacy CMS layout.",
@@ -222,7 +263,8 @@ export const PROJECTS: Project[] = [
     category: "Web Apps",
     year: "2024",
     role: "Frontend Architect",
-    summary: "Parametric 2D/3D vector sketcher running locally via WebAssembly.",
+    summary:
+      "Parametric 2D/3D vector sketcher running locally via WebAssembly.",
     description:
       "Collaborative browser workspace for rapid industrial prototyping with constraint snapping, boolean path ops, and instant SVG/STEP export.",
     impact: "Sub-12ms constraint solving directly inside the browser tab.",
@@ -285,7 +327,8 @@ export const PROJECTS: Project[] = [
     category: "Developer Tools",
     year: "2024",
     role: "DX & Frontend Lead",
-    summary: "Live API playground and runnable SDK guides in one unified shell.",
+    summary:
+      "Live API playground and runnable SDK guides in one unified shell.",
     description:
       "Documentation engine combining MDX prose, live request runners, and syntax-aware response diffs for developer APIs.",
     impact: "Time-to-first-200-OK dropped from 22 mins to 4 mins.",
@@ -306,7 +349,8 @@ export const PROJECTS: Project[] = [
     category: "Productivity",
     year: "2023",
     role: "Solo Creator",
-    summary: "Infinite zoomable canvas for linking research papers and sketches.",
+    summary:
+      "Infinite zoomable canvas for linking research papers and sketches.",
     description:
       "Local-first thinking workspace blending markdown cards, bidirectional backlinks, and smooth pinch-to-zoom spatial clustering.",
     impact: "12k+ downloads and 4.9★ community rating.",
@@ -327,7 +371,8 @@ export const PROJECTS: Project[] = [
     category: "Design Systems",
     year: "2023",
     role: "Design Technologist",
-    summary: "OKLCH perceptual palette generator with live APCA contrast curves.",
+    summary:
+      "OKLCH perceptual palette generator with live APCA contrast curves.",
     description:
       "Color engineering utility helping design teams craft harmonious dark/light ramps that stay mathematically accessible across hues.",
     impact: "Used daily by 3,000+ product designers and UI engineers.",
@@ -369,7 +414,8 @@ export const PROJECTS: Project[] = [
     category: "Creative Dev",
     year: "2023",
     role: "Interactive Developer",
-    summary: "Variable font specimen gallery driven by cursor & scroll physics.",
+    summary:
+      "Variable font specimen gallery driven by cursor & scroll physics.",
     description:
       "Interactive typographic exhibition exploring weight, optical size, and kinetic spacing axes in real time.",
     impact: "Showcased in 6 international design & creative dev annuals.",
@@ -388,43 +434,50 @@ export const PROJECTS: Project[] = [
 export const CAPABILITIES: CapabilityItem[] = [
   {
     index: "01",
-    title: "Kinetic Typography & Motion",
-    summary: "Scroll-linked choreography, spring physics, and 3D depth at 60fps.",
+    title: "Languages & Competitive Programming",
+    summary:
+      "C++, C, Python, TypeScript, SQL • 1500+ DSA problems solved; LeetCode Knight (1933), CodeChef (1677), Codeforces (1346).",
   },
   {
     index: "02",
-    title: "Next.js & React Architecture",
-    summary: "Server components, streaming SSR, and strict TypeScript foundations.",
+    title: "AI Agents, ETL & Backend Systems",
+    summary:
+      "Google ADK agents on Infosys Topaz Fabric, Python ETL pipelines (200K+ records/hr), FastAPI, Flask, Node.js, and Express.js.",
   },
   {
     index: "03",
-    title: "Tokenized Design Systems",
-    summary: "Accessible headless primitives and living UI documentation.",
+    title: "Frontend & Full-Stack Web",
+    summary:
+      "Next.js, React, Redux, Angular, HTML5, CSS, and TypeScript products serving 10,000+ users.",
   },
   {
     index: "04",
-    title: "Performance Engineering",
-    summary: "GPU-composited animations, zero layout shift, and lean bundles.",
+    title: "Databases, Auth & Leadership",
+    summary:
+      "MySQL, MongoDB, Firebase, Azure AD auth (5,000+ users), Git, Docker • HackWithInfy Grand Finale team lead.",
   },
 ];
 
 export const EXPERIENCE: ExperienceItem[] = [
   {
-    period: "2024 — PRESENT",
-    role: "Senior Creative Frontend Engineer",
-    company: "Northstar Labs",
-    summary: "Leading interactive web architecture and motion systems for developer tools.",
+    period: "NOV 2024 — PRESENT",
+    role: "Specialist Programmer",
+    company: "Infosys • Pune",
+    summary:
+      "Engineered Python ETL pipelines (200K+ records/hr, +50% throughput), Google ADK agents on Topaz Fabric, and Python APIs for 10+ Angular dashboards.",
   },
   {
-    period: "2022 — 2024",
-    role: "Frontend Product Engineer",
-    company: "Gridline Cloud",
-    summary: "Built real-time analytics cockpits and unified the company design system.",
+    period: "MAY 2024 — AUG 2024",
+    role: "Software Engineer",
+    company: "MAQ Software • Noida",
+    summary:
+      "Built 20+ RESTful APIs and 5+ SQL stored procedures in C#, Azure AD auth for 5,000+ users, and Next.js + TypeScript UX for 10,000+ users.",
   },
   {
-    period: "2021 — 2022",
-    role: "Interactive UI Developer",
-    company: "Studio Monograph",
-    summary: "Crafted editorial storytelling sites and scroll-driven brand launches.",
+    period: "DEC 2020 — MAY 2024",
+    role: "B.Tech in Computer Science & Engineering",
+    company: "IIIT Una • CGPA 7.93 / 10",
+    summary:
+      "Led HackWithInfy Grand Finale team of 5 at Infosys Pune (40-hr AI hackathon) and organized MERAKI & NoScope for 200+ participants.",
   },
 ];
