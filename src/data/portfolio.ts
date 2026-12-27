@@ -83,9 +83,10 @@ export const PORTFOLIO_PROFILE = {
   email: "iiitu20104@gmail.com",
   homeTextOne: {
     lines: [
-      ["Good", "software", "should", "never"],
-      ["sit", "flat", "on", "a", "screen."],
-      ["Scroll", "to", "part", "the", "words."],
+      ["Hi,", "I’m", "Abhishek", "Kushwaha"],
+      ["turning", "complex", "ideas", "into"],
+      ["clean", "code", "and", "living", "interfaces."],
+      ["Scroll", "to", "part", "the", "pages."],
     ],
     hint: "scroll down",
   },
@@ -464,20 +465,20 @@ export const EXPERIENCE: ExperienceItem[] = [
     role: "Specialist Programmer",
     company: "Infosys • Pune",
     summary:
-      "Engineered Python ETL pipelines (200K+ records/hr, +50% throughput), Google ADK agents on Topaz Fabric, and Python APIs for 10+ Angular dashboards.",
+      "Architected Python ETL pipelines (200K+ records/hr, +50% throughput) and Google ADK agentic workflows on Topaz Fabric to automate Infosys Help Desk (IHD) access-request ticket resolution.",
   },
   {
     period: "MAY 2024 — AUG 2024",
     role: "Software Engineer",
     company: "MAQ Software • Noida",
     summary:
-      "Built 20+ RESTful APIs and 5+ SQL stored procedures in C#, Azure AD auth for 5,000+ users, and Next.js + TypeScript UX for 10,000+ users.",
+      "Delivered 20+ C# RESTful APIs and optimized SQL stored procedures, securing Azure AD authentication for 5,000+ users alongside Next.js and TypeScript interfaces serving 10,000+ users.",
   },
   {
     period: "DEC 2020 — MAY 2024",
     role: "B.Tech in Computer Science & Engineering",
     company: "IIIT Una • CGPA 7.93 / 10",
     summary:
-      "Led HackWithInfy Grand Finale team of 5 at Infosys Pune (40-hr AI hackathon) and organized MERAKI & NoScope for 200+ participants.",
+      "Captained a 5-member HackWithInfy Grand Finale finalist team (40-hour AI hackathon at Infosys Pune) and directed MERAKI & NoScope technical events for 200+ participants.",
   },
 ];

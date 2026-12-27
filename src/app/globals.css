@@ -3,24 +3,25 @@
 @tailwind utilities;
 
 :root {
-  --paper-bg: #f7f2e7;
-  --tone-inner: #ccbc9f;
-  --tone-mid: #e5dac5;
-  --tone-outer: #f8f4eb;
-  --ink-primary: #1c1917;
-  --ink-muted: #4b453e;
-  --ink-subtle: #787066;
-  --ink-accent: #8a1c1c;
-  --ink-accent-alt: #5a2323;
+  --paper-bg: #f6f0e4;
+  --tone-inner: #9c8b71;
+  --tone-mid: #b9ad98;
+  --tone-outer: #f6f0e4;
+  --ink-primary: #1a1512;
+  --ink-muted: #2c241e;
+  --ink-subtle: #473c32;
+  --ink-accent: #7a1212;
+  --ink-accent-alt: #4e1818;
   --paper-vignette: radial-gradient(
     ellipse at 50% 45%,
     rgba(255, 253, 248, 0.72) 0%,
     rgba(232, 222, 204, 0.5) 100%
   );
-  --paper-fiber: rgba(90, 75, 55, 0.028);
+  --paper-fiber: rgba(88, 70, 48, 0.024);
   --grain-opacity: 0.22;
   --font-inter: "Inter Variable", system-ui, sans-serif;
   --font-syne: "Syne Variable", "Inter Variable", system-ui, sans-serif;
+  --font-newsreader: "Newsreader Variable", Georgia, serif;
   --font-jetbrains-mono: "JetBrains Mono Variable", monospace;
 }
 
@@ -85,6 +86,31 @@ body::-webkit-scrollbar {
   transition: background-color 300ms ease;
 }
 
+/* Light-mode ink-on-paper: classic editorial serif + organic inked edges + multiply absorption */
+html:not(.dark) .ink-chapter {
+  mix-blend-mode: multiply;
+}
+
+html:not(.dark) .ink-text :where(h1, h2) {
+  font-family: var(--font-newsreader);
+  font-style: italic;
+  font-weight: 650;
+  letter-spacing: -0.012em;
+}
+
+html:not(.dark) .ink-text :where(h1, h2) :where(span.inline-block, span.block) {
+  filter: url(#ink-on-paper);
+}
+
+html:not(.dark) .ink-text :where(h3, p) {
+  font-family: var(--font-newsreader);
+}
+
+html:not(.dark) .ink-text :where(h3, p) span.inline-block,
+html:not(.dark) .ink-text > p {
+  filter: url(#ink-on-paper-sm);
+}
+
 /* Tactile cotton-paper vignette + subtle organic fibers for cards & sheets */
 .paper-surface {
   background-color: var(--paper-bg);
@@ -107,12 +133,19 @@ body::-webkit-scrollbar {
   transition: background-color 300ms ease;
 }
 
-/* Fine archival paper grain overlay */
+/* Tactile cotton-paper surface grain overlay */
 .paper-grain {
   opacity: var(--grain-opacity);
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoise)' opacity='0.55'/%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: 180px 180px;
+}
+
+html:not(.dark) .paper-grain {
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 360 360' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='cottonPaper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.05' numOctaves='4' stitchTiles='stitch' result='noise'/%3E%3CfeDiffuseLighting in='noise' lighting-color='%23fffaf0' surfaceScale='0.65'%3E%3CfeDistantLight azimuth='45' elevation='64'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23cottonPaper)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 360px 360px;
 }
 
 /* Hide native arrow cursor on desktop fine-pointer devices in favor of custom point-in-circle cursor */

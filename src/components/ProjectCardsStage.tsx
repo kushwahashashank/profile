@@ -395,7 +395,7 @@ export function ProjectViewModal({
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-view-title"
-            className="relative max-h-[88vh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-2xl border-2 border-accent paper-surface p-7 sm:p-11 text-center shadow-none"
+            className="relative max-h-[88vh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-none border-2 border-accent paper-surface p-7 sm:p-11 text-center shadow-none"
           >
             {/* Paper grain overlay */}
             <div

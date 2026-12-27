@@ -104,9 +104,11 @@ function ChapterShell({
         backfaceVisibility: "hidden",
       }}
       transformTemplate={keepGpuLayer}
-      className="absolute inset-0 z-20 flex items-center justify-center px-14 sm:px-16 will-change-[transform,opacity]"
+      className={`absolute inset-0 z-20 flex items-center justify-center px-14 sm:px-16 will-change-[transform,opacity] ${
+        isLast ? "" : "ink-chapter"
+      }`}
     >
-      <div className="w-full max-w-4xl text-center">{children}</div>
+      <div className="w-full max-w-4xl text-center ink-text">{children}</div>
     </motion.div>
   );
 }
@@ -257,6 +259,61 @@ export default function ScrollPortfolio() {
 
   return (
     <>
+      {/* Light-mode organic ink-on-paper edge displacement filters */}
+      <svg
+        aria-hidden="true"
+        className="pointer-events-none fixed h-0 w-0 overflow-hidden"
+      >
+        <defs>
+          <filter
+            id="ink-on-paper"
+            x="-15%"
+            y="-15%"
+            width="130%"
+            height="130%"
+            colorInterpolationFilters="sRGB"
+          >
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.16"
+              numOctaves="3"
+              seed="11"
+              result="paperFiber"
+            />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="paperFiber"
+              scale="2.1"
+              xChannelSelector="R"
+              yChannelSelector="G"
+            />
+          </filter>
+          <filter
+            id="ink-on-paper-sm"
+            x="-10%"
+            y="-12%"
+            width="120%"
+            height="124%"
+            colorInterpolationFilters="sRGB"
+          >
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.22"
+              numOctaves="2"
+              seed="11"
+              result="paperFiberSm"
+            />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="paperFiberSm"
+              scale="0.75"
+              xChannelSelector="R"
+              yChannelSelector="G"
+            />
+          </filter>
+        </defs>
+      </svg>
+
       <section
         ref={containerRef}
         data-scroll-portfolio
@@ -273,12 +330,6 @@ export default function ScrollPortfolio() {
             style={{ scale: bgScale }}
             transformTemplate={keepGpuLayer}
             className="pointer-events-none absolute inset-0 z-0 paper-depth-bg will-change-transform"
-          />
-
-          {/* Single background archival paper grain overlay */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-0 paper-grain"
           />
 
           {/* ============================================================
@@ -316,7 +367,7 @@ export default function ScrollPortfolio() {
                           exitStart={0}
                           exitEnd={0.11}
                           reducedMotion={reducedMotion}
-                          accentWords={["Scroll", "part"]}
+                          accentWords={["Abhishek", "Kushwaha", "Scroll"]}
                         />
                       );
                     })}
@@ -643,6 +694,12 @@ export default function ScrollPortfolio() {
               </div>
             </div>
           </ChapterShell>
+
+          {/* Tactile cotton-paper grain overlay blending across paper & ink */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-[25] paper-grain"
+          />
 
           <ChapterHud progress={smoothProgress} />
           <SocialLinksBar />
